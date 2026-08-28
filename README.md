@@ -1,8 +1,8 @@
-# 🧪 InboxAlchemy — AI Gmail Labeler
+# 🧪 Foldrly — AI Gmail Labeler
 
 **Turn inbox chaos into clean, AI-designed labels — 100% in your browser, storing nothing.**
 
-InboxAlchemy connects to your Gmail, reads your recent emails, and uses **Google Gemini** to
+Foldrly connects to your Gmail, reads your recent emails, and uses **Google Gemini** to
 design a set of smart labels that actually fit *your* inbox. You review them with checkboxes,
 tweak names and colors, add your own, and apply them to your real emails in one click — with a
 one-click **Undo**. There is no backend: your Gemini API key and Gmail token live only in the

@@ -1,5 +1,5 @@
 /* ============================================================================
- * InboxAlchemy — app logic (100% client-side, no backend)
+ * Foldrly — app logic (100% client-side, no backend)
  * ----------------------------------------------------------------------------
  * Flow:  API key → time range → connect Gmail (GIS) → scan + X-ray →
  *        Gemini designs labels → review/checkboxes/custom → apply + undo.
@@ -8,7 +8,7 @@
  * the Gmail token lives in `state.token`. Close the tab and both are gone.
  * ==========================================================================*/
 
-const CFG = window.INBOX_ALCHEMY_CONFIG;
+const CFG = window.FOLDRLY_CONFIG;
 
 const state = {
   apiKey: "",          // Gemini key — memory only

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>InboxAlchemy — AI Gmail Labeler</title>
+  <title>Foldrly — AI Gmail Labeler</title>
   <meta name="description" content="Turn inbox chaos into clean, AI-generated labels — 100% in your browser. Nothing stored." />
   <link rel="preconnect" href="https://accounts.google.com" />
   <link rel="stylesheet" href="styles.css" />
@@ -21,7 +21,7 @@
     <div class="brand">
       <span class="logo">🧪</span>
       <div>
-        <h1>InboxAlchemy</h1>
+        <h1>Foldrly</h1>
         <p class="tagline">Turn inbox chaos into clean labels — in your browser, storing nothing.</p>
       </div>
     </div>
@@ -47,7 +47,7 @@
     <!-- STEP 1: API KEY ---------------------------------------------------- -->
     <section class="panel active" data-panel="key">
       <h2>Bring your own AI key</h2>
-      <p class="muted">InboxAlchemy uses <b>Google Gemini</b> to read your subjects and senders and design smart labels. Your key stays in this browser tab only — we never send it anywhere except directly to Google's Gemini API, and it's gone the moment you close the tab.</p>
+      <p class="muted">Foldrly uses <b>Google Gemini</b> to read your subjects and senders and design smart labels. Your key stays in this browser tab only — we never send it anywhere except directly to Google's Gemini API, and it's gone the moment you close the tab.</p>
 
       <div class="provider-row">
         <button class="provider active" data-provider="gemini">
@@ -224,7 +224,7 @@
       <!-- Scheduler -->
       <div class="scheduler">
         <h3>Keep it tidy — auto-relabel</h3>
-        <p class="muted">Pick a time and InboxAlchemy will re-run these labels on new mail while this tab stays open. (For 24/7 scheduling with the tab closed, see the "Always-on" note in the README.)</p>
+        <p class="muted">Pick a time and Foldrly will re-run these labels on new mail while this tab stays open. (For 24/7 scheduling with the tab closed, see the "Always-on" note in the README.)</p>
         <div class="sched-row">
           <label class="switch">
             <input type="checkbox" id="schedOn" />
@@ -249,7 +249,7 @@
   <div id="privacyModal" class="modal" hidden>
     <div class="modal-card">
       <h2>What leaves your browser?</h2>
-      <p>InboxAlchemy has no backend. Here is <b>every</b> network request it makes:</p>
+      <p>Foldrly has no backend. Here is <b>every</b> network request it makes:</p>
       <ul>
         <li><b>Google (accounts.google.com):</b> the sign-in popup. Standard OAuth.</li>
         <li><b>Gmail API (gmail.googleapis.com):</b> reads message subjects/senders, creates &amp; applies labels — using the token Google gave <i>this tab</i>.</li>
@@ -261,7 +261,7 @@
   </div>
 
   <footer class="foot">
-    <span>InboxAlchemy · built for DevFest DC 2026 Build-a-thon</span>
+    <span>Foldrly · built for DevFest DC 2026 Build-a-thon</span>
     <span>No servers · No storage · Your keys, your inbox</span>
   </footer>
 

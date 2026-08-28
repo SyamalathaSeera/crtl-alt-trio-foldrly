@@ -26,7 +26,7 @@ You need two free things: a **Google OAuth Client ID** (so the app can talk to G
 ### 3. Configure the OAuth consent screen
 - **APIs & Services → OAuth consent screen**.
 - User type: **External** → **Create**.
-- App name (e.g. `InboxAlchemy`), your support email, developer email → **Save and continue**.
+- App name (e.g. `Foldrly`), your support email, developer email → **Save and continue**.
 - **Scopes:** click **Add or remove scopes**, search for and add
   `https://www.googleapis.com/auth/gmail.modify` → **Update** → **Save and continue**.
 - **Test users:** click **Add users** and add **every Google account you'll demo with**
@@ -61,7 +61,7 @@ This ID is public and safe to commit.
 **Option 2 — GitHub import (recommended for the rubric's public-repo requirement):**
 1. Push this folder to a **public** GitHub repo.
 2. <https://vercel.com/new> → **Import** the repo → **Deploy** (Framework preset: *Other*, no build command).
-3. Copy the live URL, e.g. `https://inbox-alchemy.vercel.app`.
+3. Copy the live URL, e.g. `https://foldrly.vercel.app`.
 
 **Then finish the OAuth link:**
 - Go back to your OAuth client (step B4) → add the Vercel URL to **Authorized JavaScript origins** → **Save**.
@@ -84,4 +84,4 @@ This ID is public and safe to commit.
 - ✅ **Deployed public URL** a judge can open on their phone → Vercel link.
 - ✅ **Public repo** with this README (project name, description, run steps, team).
 - ✅ **90-sec video** — record it right after you deploy (see README's demo flow: X-ray → generate → apply → undo).
-- ✅ **One-line description** ready: *"InboxAlchemy — AI designs Gmail labels that fit your inbox and applies them, 100% in your browser, storing nothing."*
+- ✅ **One-line description** ready: *"Foldrly — AI designs Gmail labels that fit your inbox and applies them, 100% in your browser, storing nothing."*

@@ -1,5 +1,5 @@
 /* ============================================================================
- * InboxAlchemy — configuration
+ * Foldrly — configuration
  * ----------------------------------------------------------------------------
  * The ONLY thing you set here is your Google OAuth *Client ID*.
  *
@@ -14,7 +14,7 @@
  * See SETUP.md for the 5-minute Google Cloud walkthrough.
  * ==========================================================================*/
 
-window.INBOX_ALCHEMY_CONFIG = {
+window.FOLDRLY_CONFIG = {
   // 1) Paste your OAuth 2.0 Web Client ID here (ends in .apps.googleusercontent.com)
   GOOGLE_CLIENT_ID: "PASTE_YOUR_GOOGLE_OAUTH_CLIENT_ID_HERE.apps.googleusercontent.com",
 
