@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InboxAlchemy — AI Gmail Labeler</title>
+  <meta name="description" content="Turn inbox chaos into clean, AI-generated labels — 100% in your browser. Nothing stored." />
+  <link rel="preconnect" href="https://accounts.google.com" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>" />
+</head>
+<body>
+  <!-- Zero-storage privacy badge, always visible -->
+  <div id="privacyBadge" class="privacy-badge" title="Your keys and email never touch a server we control. Everything runs in this tab.">
+    <span class="dot"></span>
+    <span>Zero-storage · runs in your browser</span>
+    <button id="privacyInfoBtn" class="link-btn" aria-label="Privacy details">what's sent?</button>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🧪</span>
+      <div>
+        <h1>InboxAlchemy</h1>
+        <p class="tagline">Turn inbox chaos into clean labels — in your browser, storing nothing.</p>
+      </div>
+    </div>
+    <div class="acct" id="acctChip" hidden>
+      <span id="acctEmail"></span>
+      <button id="signOutBtn" class="link-btn">disconnect</button>
+    </div>
+  </header>
+
+  <!-- Wizard progress rail -->
+  <nav class="steps" aria-label="Progress">
+    <ol>
+      <li data-step="key" class="active"><span>1</span>API key</li>
+      <li data-step="range"><span>2</span>Time range</li>
+      <li data-step="connect"><span>3</span>Connect Gmail</li>
+      <li data-step="scan"><span>4</span>Scan &amp; X-ray</li>
+      <li data-step="review"><span>5</span>Review labels</li>
+      <li data-step="apply"><span>6</span>Apply</li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- STEP 1: API KEY ---------------------------------------------------- -->
+    <section class="panel active" data-panel="key">
+      <h2>Bring your own AI key</h2>
+      <p class="muted">InboxAlchemy uses <b>Google Gemini</b> to read your subjects and senders and design smart labels. Your key stays in this browser tab only — we never send it anywhere except directly to Google's Gemini API, and it's gone the moment you close the tab.</p>
+
+      <div class="provider-row">
+        <button class="provider active" data-provider="gemini">
+          <span class="pv-logo">✦</span> Google Gemini
+          <span class="pv-tag">recommended · free key</span>
+        </button>
+        <button class="provider soon" data-provider="claude" disabled>
+          <span class="pv-logo">◆</span> Claude <span class="pv-tag">coming soon</span>
+        </button>
+        <button class="provider soon" data-provider="openai" disabled>
+          <span class="pv-logo">◎</span> OpenAI <span class="pv-tag">coming soon</span>
+        </button>
+      </div>
+
+      <label class="field">
+        <span>Gemini API key</span>
+        <div class="key-input">
+          <input id="apiKey" type="password" autocomplete="off" spellcheck="false"
+                 placeholder="AIza..." />
+          <button id="toggleKey" class="link-btn" type="button">show</button>
+        </div>
+        <small class="muted">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Never stored, never logged.</small>
+      </label>
+
+      <div class="actions">
+        <button id="keyNext" class="btn primary" disabled>Continue →</button>
+        <span id="keyStatus" class="status"></span>
+      </div>
+      <p style="margin-top:18px">
+        <button id="demoBtn" class="link-btn" type="button">🧪 Just testing? Explore the whole flow with a sample inbox — no key, no login →</button>
+      </p>
+    </section>
+
+    <!-- STEP 2: TIME RANGE ------------------------------------------------- -->
+    <section class="panel" data-panel="range">
+      <h2>How far back should we look?</h2>
+      <p class="muted">We'll analyse emails received in this window. A wider window finds more label categories but takes a little longer.</p>
+
+      <div class="range-grid" id="rangeGrid">
+        <button class="range" data-days="7">Past week</button>
+        <button class="range active" data-days="30">Past month</button>
+        <button class="range" data-days="90">3 months</button>
+        <button class="range" data-days="180">6 months</button>
+        <button class="range" data-days="365">1 year</button>
+        <button class="range" data-days="custom">Custom…</button>
+      </div>
+
+      <div id="customRange" class="custom-range" hidden>
+        <label class="field inline"><span>From</span><input type="date" id="dateFrom" /></label>
+        <label class="field inline"><span>To</span><input type="date" id="dateTo" /></label>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" data-goto="key">← Back</button>
+        <button id="rangeNext" class="btn primary">Continue →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: CONNECT GMAIL --------------------------------------------- -->
+    <section class="panel" data-panel="connect">
+      <h2>Connect your Gmail</h2>
+      <p class="muted">We request a single Gmail permission — <b>read messages and manage labels</b>. We never send email, never delete anything, and never read attachments. You can disconnect anytime.</p>
+
+      <ul class="perm-list">
+        <li>✓ Read subjects &amp; senders to design labels</li>
+        <li>✓ Create the labels you approve</li>
+        <li>✓ Apply labels to your existing emails</li>
+        <li class="no">✗ Never send, reply, delete, or forward</li>
+        <li class="no">✗ Never store your data on any server</li>
+      </ul>
+
+      <div class="actions">
+        <button class="btn ghost" data-goto="range">← Back</button>
+        <button id="connectBtn" class="btn primary gmail">
+          <span class="g">G</span> Connect Gmail
+        </button>
+        <span id="connectStatus" class="status"></span>
+      </div>
+    </section>
+
+    <!-- STEP 4: SCAN + X-RAY ---------------------------------------------- -->
+    <section class="panel" data-panel="scan">
+      <h2>Inbox X-ray</h2>
+      <p class="muted">A quick read on what's actually in your inbox before we label anything.</p>
+
+      <div id="scanProgress" class="scan-progress">
+        <div class="spinner"></div>
+        <div>
+          <div id="scanLabel">Scanning your inbox…</div>
+          <div class="bar"><div id="scanBar" class="bar-fill"></div></div>
+          <small id="scanCount" class="muted"></small>
+        </div>
+      </div>
+
+      <div id="xray" class="xray" hidden>
+        <div class="xray-stats" id="xrayStats"></div>
+        <div class="xray-cols">
+          <div class="xray-card">
+            <h3>Top senders</h3>
+            <div id="topSenders" class="hbars"></div>
+          </div>
+          <div class="xray-card">
+            <h3>Volume by week</h3>
+            <div id="volumeChart" class="vbars"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="generateBtn" class="btn primary">✦ Generate smart labels with Gemini</button>
+          <span id="genStatus" class="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: REVIEW LABELS --------------------------------------------- -->
+    <section class="panel" data-panel="review">
+      <h2>Your AI-designed labels</h2>
+      <p class="muted">Gemini grouped your emails into these labels. Check the ones you want, tweak names and colors, or add your own. Nothing is applied until you hit Apply.</p>
+
+      <div class="review-toolbar">
+        <button id="checkAll" class="link-btn">Select all</button>
+        <button id="checkNone" class="link-btn">Clear</button>
+        <label class="conf">
+          Min confidence
+          <input type="range" id="confSlider" min="0" max="100" value="0" />
+          <output id="confOut">0%</output>
+        </label>
+      </div>
+
+      <div id="labelList" class="label-list"></div>
+
+      <div class="add-custom">
+        <h3>Add your own label</h3>
+        <div class="add-row">
+          <input id="customName" placeholder="Label name, e.g. 💰 Finance" />
+          <input id="customRule" placeholder="Natural-language rule, e.g. anything about invoices, receipts or payments" />
+          <button id="addCustomBtn" class="btn ghost small">+ Add</button>
+        </div>
+        <small class="muted">Custom labels are matched by Gemini against your scanned emails when you apply.</small>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" data-goto="scan">← Back</button>
+        <button id="reviewNext" class="btn primary">Review &amp; apply →</button>
+      </div>
+    </section>
+
+    <!-- STEP 6: APPLY ------------------------------------------------------ -->
+    <section class="panel" data-panel="apply">
+      <h2>Apply labels</h2>
+      <div class="apply-summary" id="applySummary"></div>
+
+      <label class="switch">
+        <input type="checkbox" id="dryRun" />
+        <span>Dry run — preview which emails get which label without changing Gmail</span>
+      </label>
+
+      <div class="actions">
+        <button class="btn ghost" data-goto="review">← Back</button>
+        <button id="applyBtn" class="btn primary">Apply to Gmail</button>
+        <button id="undoBtn" class="btn danger" hidden>↶ Undo last apply</button>
+      </div>
+
+      <div id="applyProgress" class="scan-progress" hidden>
+        <div class="spinner"></div>
+        <div>
+          <div id="applyLabel">Working…</div>
+          <div class="bar"><div id="applyBar" class="bar-fill"></div></div>
+          <small id="applyCount" class="muted"></small>
+        </div>
+      </div>
+
+      <div id="applyResult" class="result" hidden></div>
+
+      <!-- Scheduler -->
+      <div class="scheduler">
+        <h3>Keep it tidy — auto-relabel</h3>
+        <p class="muted">Pick a time and InboxAlchemy will re-run these labels on new mail while this tab stays open. (For 24/7 scheduling with the tab closed, see the "Always-on" note in the README.)</p>
+        <div class="sched-row">
+          <label class="switch">
+            <input type="checkbox" id="schedOn" />
+            <span>Auto-relabel</span>
+          </label>
+          <label class="field inline"><span>every</span>
+            <select id="schedEvery">
+              <option value="daily">day</option>
+              <option value="12">12 hours</option>
+              <option value="6">6 hours</option>
+              <option value="hourly">hour</option>
+            </select>
+          </label>
+          <label class="field inline"><span>at</span><input type="time" id="schedTime" value="09:00" /></label>
+          <span id="schedStatus" class="status"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Privacy modal -->
+  <div id="privacyModal" class="modal" hidden>
+    <div class="modal-card">
+      <h2>What leaves your browser?</h2>
+      <p>InboxAlchemy has no backend. Here is <b>every</b> network request it makes:</p>
+      <ul>
+        <li><b>Google (accounts.google.com):</b> the sign-in popup. Standard OAuth.</li>
+        <li><b>Gmail API (gmail.googleapis.com):</b> reads message subjects/senders, creates &amp; applies labels — using the token Google gave <i>this tab</i>.</li>
+        <li><b>Gemini API (generativelanguage.googleapis.com):</b> receives your subjects/senders + your key so it can design labels.</li>
+      </ul>
+      <p>That's it. No analytics, no server of ours, no database. Your API key is held in a JavaScript variable and disappears when you close the tab. <span id="reqCounter"></span></p>
+      <button class="btn primary" id="closePrivacy">Got it</button>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>InboxAlchemy · built for DevFest DC 2026 Build-a-thon</span>
+    <span>No servers · No storage · Your keys, your inbox</span>
+  </footer>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
