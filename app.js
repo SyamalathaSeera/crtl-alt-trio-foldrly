@@ -635,3 +635,9 @@ $("#privacyModal").addEventListener("click", (e) => { if (e.target.id === "priva
 
 /* ---- boot ---------------------------------------------------------------- */
 goto("key");
+
+// Zero-click demo for judges: open the app with ?demo=1 (or #demo) and it
+// jumps straight into the sample-inbox flow — no key, no login, no clicks.
+if (/[?&#]demo(=1)?\b/.test(location.search + location.hash)) {
+  $("#demoBtn").click();
+}
