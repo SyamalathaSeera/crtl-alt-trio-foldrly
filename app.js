@@ -25,33 +25,64 @@ const state = {
   demo: false,        // test mode: sample inbox, no login / no key
 };
 
-/* Sample inbox for zero-setup testing (no Google, no Gemini). */
+/* Sample inbox for zero-setup testing (no Google, no Gemini). 40 emails
+ * across 8 categories, interleaved so senders/categories spread naturally
+ * across the 8-week volume chart instead of clustering by date. */
 const DEMO_EMAILS = [
   ["Chase Bank", "chase.com", "Your March statement is ready to view"],
-  ["Chase Bank", "chase.com", "Payment due reminder — autopay scheduled"],
-  ["Bank of America", "bankofamerica.com", "Your $84.20 payment posted"],
   ["Amazon", "amazon.com", "Your order has shipped — arriving Tuesday"],
-  ["Amazon", "amazon.com", "Deal of the day: 30% off headphones"],
-  ["Etsy", "etsy.com", "Your order from LinenCo is on its way"],
   ["Delta Air Lines", "delta.com", "Check in now for your flight to SFO"],
-  ["Airbnb", "airbnb.com", "Your reservation in Austin is confirmed"],
   ["Medium Daily Digest", "medium.com", "7 stories picked for you today"],
-  ["The Hustle", "thehustle.co", "The AI startup eating its own market"],
   ["GitHub", "github.com", "[repo] 3 new pull requests need review"],
-  ["LinkedIn", "linkedin.com", "You appeared in 9 searches this week"],
   ["Google", "accounts.google.com", "Security alert: new sign-in on Windows"],
-  ["Slack", "slack.com", "You have 12 unread messages in #general"],
-  ["Notion", "notion.so", "Weekly digest: 4 pages updated"],
   ["Uber", "uber.com", "Your Friday night trip receipt — $18.40"],
+  ["Eventbrite", "eventbrite.com", "Your ticket for DevFest DC is confirmed"],
+
+  ["Chase Bank", "chase.com", "Payment due reminder — autopay scheduled"],
+  ["Amazon", "amazon.com", "Deal of the day: 30% off headphones"],
+  ["Airbnb", "airbnb.com", "Your reservation in Austin is confirmed"],
+  ["The Hustle", "thehustle.co", "The AI startup eating its own market"],
+  ["Slack", "slack.com", "You have 12 unread messages in #general"],
+  ["Apple", "apple.com", "Your Apple ID was used to sign in on a new device"],
+  ["DoorDash", "doordash.com", "Your order from Sweetgreen has been delivered"],
+  ["Peloton", "onepeloton.com", "Your weekly ride summary"],
+
+  ["Bank of America", "bankofamerica.com", "Your $84.20 payment posted"],
+  ["Etsy", "etsy.com", "Your order from LinenCo is on its way"],
+  ["United Airlines", "united.com", "Your itinerary for next week's trip"],
+  ["Morning Brew", "morningbrew.com", "Markets rally as tech earnings beat expectations"],
+  ["Notion", "notion.so", "Weekly digest: 4 pages updated"],
+  ["LinkedIn", "linkedin.com", "New login from a device we don't recognize"],
+  ["Lyft", "lyft.com", "Thanks for riding with us — receipt attached"],
+  ["Spotify", "spotify.com", "Your monthly Premium receipt"],
+
+  ["Capital One", "capitalone.com", "Your April statement is now available"],
+  ["Target", "target.com", "Your Target order is ready for pickup"],
+  ["Marriott Bonvoy", "marriott.com", "Your hotel stay is confirmed for Friday"],
+  ["Substack", "substack.com", "New post from a writer you follow"],
+  ["Zoom", "zoom.us", "Your meeting recording is ready"],
+  ["Dropbox", "dropbox.com", "New device linked to your account"],
+  ["Starbucks", "starbucks.com", "Your mobile order receipt"],
+  ["Duolingo", "duolingo.com", "You're on a 12-day streak!"],
+
+  ["Wells Fargo", "wellsfargo.com", "Low balance alert on checking account"],
+  ["Best Buy", "bestbuy.com", "Price drop alert: items in your cart are on sale"],
+  ["Hertz", "hertz.com", "Your rental car reservation is confirmed"],
+  ["TLDR Newsletter", "tldr.tech", "Today's top 5 stories in tech"],
+  ["Linear", "linear.app", "2 issues assigned to you this week"],
+  ["Chase Bank", "chase.com", "Suspicious activity detected on your card"],
+  ["Instacart", "instacart.com", "Your grocery delivery is complete — receipt inside"],
+  ["Meetup", "meetup.com", "New RSVP for Saturday's meetup"],
 ];
 const DEMO_LABELS = [
-  { name: "💰 Finance", description: "Bank statements, payments and billing", match: /bank|statement|payment|posted|autopay|chase|america/i, confidence: 94 },
-  { name: "📦 Shopping", description: "Orders, shipping, deals and receipts", match: /order|shipped|deal|etsy|amazon|arriving/i, confidence: 90 },
-  { name: "✈️ Travel", description: "Flights, stays and trip logistics", match: /flight|check in|reservation|delta|airbnb|austin|sfo/i, confidence: 92 },
-  { name: "📰 Newsletters", description: "Digests and reading", match: /digest|stories|hustle|medium|weekly/i, confidence: 82 },
-  { name: "💼 Work", description: "Code, team chat and productivity", match: /pull request|github|slack|notion|unread|repo/i, confidence: 78 },
-  { name: "🔒 Security & Alerts", description: "Sign-ins and account notices", match: /security|sign-in|alert/i, confidence: 88 },
-  { name: "🧾 Receipts", description: "Trip and purchase receipts", match: /receipt|trip|\$/i, confidence: 80 },
+  { name: "💰 Finance", description: "Bank statements, payments and billing", match: /bank|statement|payment|posted|autopay|chase|america|capital one|wells fargo|balance/i, confidence: 95 },
+  { name: "📦 Shopping", description: "Orders, shipping, deals and receipts", match: /order|shipped|deal|etsy|amazon|arriving|target|best buy|price drop|pickup/i, confidence: 91 },
+  { name: "✈️ Travel", description: "Flights, stays and trip logistics", match: /flight|check in|reservation|delta|airbnb|austin|sfo|united|marriott|hotel|rental|hertz|itinerary/i, confidence: 93 },
+  { name: "📰 Newsletters", description: "Digests and reading", match: /digest|stories|hustle|medium|weekly|morning brew|markets|substack|tldr|newsletter/i, confidence: 83 },
+  { name: "💼 Work", description: "Code, team chat and productivity", match: /pull request|github|slack|notion|unread|repo|zoom|recording|linear|issues/i, confidence: 79 },
+  { name: "🔒 Security & Alerts", description: "Sign-ins and account notices", match: /security|sign-in|alert|apple id|new device|suspicious|login|dropbox/i, confidence: 89 },
+  { name: "🧾 Receipts", description: "Trip and purchase receipts", match: /receipt|trip|\$|delivered|delivery|mobile order/i, confidence: 81 },
+  { name: "🎟️ Events & Subscriptions", description: "Tickets, memberships and streaks", match: /eventbrite|ticket|peloton|spotify|duolingo|streak|meetup|rsvp|premium/i, confidence: 85 },
 ];
 
 /* ---- tiny helpers -------------------------------------------------------- */
@@ -112,7 +143,7 @@ $("#demoBtn").addEventListener("click", () => {
   $("#acctChip").hidden = false;
   state.emails = DEMO_EMAILS.map((r, i) => ({
     id: "demo" + i, from: r[0], fromName: r[0], fromDomain: r[1],
-    subject: r[2], snippet: "", date: Date.now() - i * 2 * 864e5,
+    subject: r[2], snippet: "", date: Date.now() - i * 1.4 * 864e5,
   }));
   // jump straight to the X-ray with the sample data
   $$(".steps li").forEach((li) => li.classList.remove("active"));
